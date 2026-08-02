@@ -6,7 +6,7 @@
 
 import * as z from 'zod';
 import matter from 'gray-matter';
-import { load, JSON_SCHEMA } from 'js-yaml';
+import { load } from 'js-yaml';
 
 const writing = z.object({
 	category: z.literal('writing'),
@@ -15,7 +15,7 @@ const writing = z.object({
 	updated: z.iso.datetime({ offset: true }).transform((s) => new Date(s)),
 	public: z.boolean(),
 	author: z.string(),
-	description: z.string(),
+	description: z.string().nullable(),
 	tags: z.union([z.array(z.string()), z.null()]).optional(),
 	uuid: z.string(),
 	alias: z.union([z.string(), z.array(z.string()), z.null()]).optional()
@@ -35,7 +35,7 @@ const reading = z.object({
 		title: z.string(),
 		text: z.string().optional()
 	}),
-	description: z.string(),
+	description: z.string().nullable(),
 	tags: z.union([z.array(z.string()), z.null()]).optional(),
 	uuid: z.string(),
 	alias: z.union([z.string(), z.array(z.string()), z.null()]).optional()
@@ -48,7 +48,7 @@ const lifelog = z.object({
 	updated: z.iso.datetime({ offset: true }).transform((s) => new Date(s)),
 	public: z.boolean(),
 	author: z.string(),
-	description: z.string(),
+	description: z.string().nullable(),
 	tags: z.union([z.array(z.string()), z.null()]).optional(),
 	uuid: z.string(),
 	alias: z.union([z.string(), z.array(z.string()), z.null()]).optional()
@@ -61,7 +61,7 @@ const tools = z.object({
 	updated: z.iso.datetime({ offset: true }).transform((s) => new Date(s)),
 	public: z.boolean(),
 	author: z.string(),
-	description: z.string(),
+	description: z.string().nullable(),
 	tags: z.union([z.array(z.string()), z.null()]).optional(),
 	uuid: z.string(),
 	alias: z.union([z.string(), z.array(z.string()), z.null()]).optional()
@@ -114,9 +114,7 @@ export function spliltFrontMatterAndContent(markdownContent: string): {
 	const { data, content } = matter(markdownContent.trim(), {
 		engines: {
 			yaml: {
-				parse: (s: string) =>
-					// 使用 JSON_SCHEMA 会把时间当作普通字符串而不是 Date
-					load(s, { schema: JSON_SCHEMA }) as object
+				parse: (s: string) => load(s) as object
 			}
 		}
 	}) as unknown as {

@@ -3,9 +3,7 @@
 @import '../style/utilities.css';
 @import '../style/components.css';
 @plugin 'daisyui' {
-	themes:
-		light --default,
-		dark --prefersdark;
+	themes:false;
 }
 
 @plugin 'daisyui/theme' {
@@ -86,5 +84,3 @@
 	--glass-border-opacity: 100%;
 	--glass-text-shadow-opacity: 5%;
 }
-
-
