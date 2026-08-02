@@ -1,0 +1,32 @@
+@layer components {
+	.navigation-item {
+		@apply btn flex items-center justify-center btn-ghost;
+	}
+
+	.navigation-text {
+		@apply text-sm font-normal text-nowrap;
+	}
+
+	.navigation-text-button {
+		@apply btn btn-ghost text-sm font-normal text-nowrap;
+	}
+
+	.icon-style {
+		@apply h-6 w-6 fill-none stroke-current stroke-[1.5px] lg:h-8 lg:w-8;
+	}
+
+	.icon-style-sm {
+		@apply h-6 w-6 fill-none stroke-current stroke-[1.5px];
+	}
+	.article-list-container {
+		@apply flex h-full max-w-100 flex-col items-center justify-center space-y-2 overflow-auto rounded-2xl bg-base-100 py-8 md:max-w-160 lg:max-w-180;
+	}
+
+	.article-container {
+		@apply flex min-h-120 w-9/10 flex-col items-center justify-center rounded-4xl bg-base-100 px-4 py-12 shadow-2xl lg:w-3/5 lg:px-8;
+	}
+
+	.article-render {
+		@apply prose prose-sm mt-2 max-w-full! px-4 prose-slate lg:prose-base lg:px-8;
+	}
+}

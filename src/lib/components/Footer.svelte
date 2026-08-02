@@ -1,0 +1,31 @@
+<script lang="ts">
+	import { resolve } from '$app/paths';
+	import favicon from '$lib/assets/favicon.webp';
+</script>
+
+<footer
+	class="mt-8 mb-16 flex items-center justify-between gap-4 border-t border-b border-base-content/10 p-2 lg:mb-4 lg:gap-8 lg:p-4"
+>
+	<img src={favicon} alt="Dkphhh's Logo" width="56" height="56" class="block lg:hidden" />
+
+	<img src={favicon} alt="Dkphhh's Logo" width="36" height="36" class="hidden lg:block" />
+
+	<div class="flex flex-col gap-2 lg:flex-row lg:gap-8">
+		<div class="flex-center gap-2 text-base lg:gap-4">
+			<a
+				class="link"
+				href="https://feedrabbit.com/subscriptions/new?url=https%3A%2F%2Fdkphhh.me%2Frss.xml"
+				target="_blank">NewsLetter</a
+			>
+			<a class="link" href={resolve('/rss.xml')} target="_blank">Rss</a>
+			<a class="link" href="https://github.com/dkphhh/murmurs4" target="_blank">Github</a>
+		</div>
+
+		<div class="rounded-lg bg-neutral p-2 text-xs text-neutral-content lg:px-4 lg:text-sm">
+			<span class="text-nowrap">
+				© {new Date().getFullYear()}
+				<a class="link" href={resolve('/')}>Dkphhh</a>. All rights reserved.
+			</span>
+		</div>
+	</div>
+</footer>
