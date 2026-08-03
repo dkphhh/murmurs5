@@ -18,7 +18,7 @@
 				target="_blank">NewsLetter</a
 			>
 			<a class="link" href={resolve('/rss.xml')} target="_blank">Rss</a>
-			<a class="link" href="https://github.com/dkphhh/murmurs4" target="_blank">Github</a>
+			<a class="link" href="https://github.com/dkphhh/murmurs5" target="_blank">Github</a>
 		</div>
 
 		<div class="rounded-lg bg-neutral p-2 text-xs text-neutral-content lg:px-4 lg:text-sm">
