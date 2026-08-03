@@ -2,6 +2,8 @@ import { postsManager } from '$lib/content/content-reader';
 import { PUBLIC_BASE_URL } from '$env/static/public';
 import type { RequestHandler } from '@sveltejs/kit';
 
+export const prerender = true
+
 const SITE_TITLE = "Dkphhh's Murmurs";
 const SITE_DESCRIPTION = 'Dkphhh的个人网站，是日记本，是收藏夹，也是笔记本和闲言碎语集子。';
 
@@ -35,7 +37,7 @@ export const GET: RequestHandler = () => {
         .map((t) => `      <category>${escapeXml(t)}</category>`)
         .join('\n');
 
-      return `    <item>
+      return `<item>
       <title>${title}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
