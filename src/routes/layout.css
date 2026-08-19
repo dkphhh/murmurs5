@@ -3,7 +3,7 @@
 @import '../style/utilities.css';
 @import '../style/components.css';
 @plugin 'daisyui' {
-	themes:false;
+	themes: false;
 }
 
 @plugin 'daisyui/theme' {
