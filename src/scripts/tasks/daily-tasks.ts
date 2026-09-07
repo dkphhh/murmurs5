@@ -5,7 +5,7 @@ import { formatDatetimeTofileName, isThisDateTime } from '../../lib/utils/dateti
 import path from 'path';
 import {
 	editFrontMatterField,
-	spliltFrontMatterAndContent
+	splitFrontMatterAndContent
 } from '../../lib/content/front-matter.ts';
 // -------- 批量添加文章描述 ----------
 
@@ -73,6 +73,23 @@ export async function addTags(data: PostFrontMatter, content: string) {
 	return updatedData;
 }
 
+// ------------------------- 添加文件名 ---------------------
+
+async function addTitle(data: PostFrontMatter, content: string) {
+	// 只修改 2026 年 8 月 19 日后创建的文件
+	const sinceTime = new Date('2026-8-19');
+	const createdTime = data.category === 'reading' ? data.saved : data.created;
+
+	if (!isThisDateTime(data.title) || createdTime <= sinceTime) {
+		return data;
+	}
+	const text = await convertMarkdownToText(content);
+	// 正则 [...] 内包含：空白 \s、英文 , . ! ? ; :、中文 ，。！？；：、。filter(Boolean) 去掉前导分隔符产生的空串，?? '' 处理空文本。
+	const title = text.split(/[\s,.!?;:，。！？；：、]+/).filter(Boolean)[0] ?? '';
+	const updatedData = editFrontMatterField<PostFrontMatter, PostFrontMatter>(data, { title });
+	return updatedData;
+}
+
 // ---------------- 文件重命名 -----------------------
 
 async function renameFile(filePath: string, data: PostFrontMatter) {
@@ -105,16 +122,19 @@ async function renameFile(filePath: string, data: PostFrontMatter) {
 export async function dailyTasksRunner(fullPath: string) {
 	console.log(`🔄 处理文件：${fullPath}`);
 	const fileContent = await readFile(fullPath, 'utf-8');
-	const { frontMatter, content } = spliltFrontMatterAndContent(fileContent);
+	const { frontMatter, content } = splitFrontMatterAndContent(fileContent);
 
-	// 任务 1: 添加 description 字段
+	// 添加 description 字段
 	let updatedData = await addDescription(frontMatter, content);
 
-	// 任务 2: 添加 tags 字段
+	// 添加 tags 字段
 	updatedData = await addTags(updatedData, content);
 
-	// 任务 3 ：文件重命名
-	const newPath = await renameFile(fullPath, frontMatter);
+	// 添加文件名
+	updatedData = await addTitle(updatedData, content);
+
+	// 文件重命名
+	const newPath = await renameFile(fullPath, updatedData);
 
 	await writeToMarkdownFile(updatedData, content, newPath);
 

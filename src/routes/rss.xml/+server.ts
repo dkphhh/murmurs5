@@ -5,7 +5,7 @@ import type { RequestHandler } from '@sveltejs/kit';
 export const prerender = true;
 
 const SITE_TITLE = "Dkphhh's Murmurs";
-const SITE_DESCRIPTION = 'Dkphhh的个人网站，是日记本，是收藏夹，也是笔记本和闲言碎语集子。';
+const SITE_DESCRIPTION = 'Dkphhh 的个人网站，是日记本，是收藏夹，也是笔记本和闲言碎语集子。';
 
 function escapeXml(s: string): string {
 	return s

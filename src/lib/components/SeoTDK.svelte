@@ -51,7 +51,7 @@
 
 	// 默认 TDK 配置
 	const DEFAULT_TITLE = "Dkphhh's Murmurs";
-	const DEFAULT_DESCRIPTION = 'Dkphhh的个人网站，是日记本，是收藏夹，也是笔记本和闲言碎语集子。';
+	const DEFAULT_DESCRIPTION = 'Dkphhh 的个人网站，是日记本，是收藏夹，也是笔记本和闲言碎语集子。';
 	const DEFAULT_KEYWORDS: string[] = ['dkphhh', 'murmurs', '博客', 'tweet', '心情'];
 
 	/**

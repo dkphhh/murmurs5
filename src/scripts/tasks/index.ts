@@ -1,4 +1,4 @@
-import { dailyTasksRunner } from './tasks/daily-tasks.ts';
+import { dailyTasksRunner } from './daily-tasks.ts';
 import { readdir } from 'node:fs/promises';
 import pLimit from 'p-limit';
 // import { oneTimeTasks } from "./tasks/one-time.ts";

@@ -12,7 +12,9 @@ declare global {
 
 		// interface Error {}
 		// interface Locals {}
-		// interface PageData {}
+		interface PageData {
+			pageFileNames: string[];
+		}
 		// interface PageState {}
 	}
 

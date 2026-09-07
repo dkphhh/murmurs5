@@ -9,7 +9,7 @@
 	const props: Props = $props();
 
 	/**
-	 * 根据当前页码和需要展示的murmurs总数，返回需要展示的页码列表
+	 * 根据当前页码和需要展示的 murmurs 总数，返回需要展示的页码列表
 	 * 如果不提供 murmurs 总数，就按数据库中需要展示的 murmurs 总数计算
 	 *
 	 * @export

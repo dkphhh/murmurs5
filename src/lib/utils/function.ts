@@ -1,4 +1,7 @@
 import { isHttpError } from '@sveltejs/kit';
+import { readdir } from 'node:fs/promises';
+import path from 'node:path';
+
 /**
  * 统一处理 error 对象，确保返回一个 Error 实例
  */
@@ -22,3 +25,18 @@ export function toError(error: unknown): Error {
 }
 
 export const arrayFromN = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
+
+/**
+ * 递归读取目录下所有文件的绝对路径
+ */
+export async function getAllFiles(dirPath: string): Promise<string[]> {
+	const entries = await readdir(dirPath, {
+		recursive: false,
+		withFileTypes: true
+	});
+
+	return entries
+		.filter((entry) => entry.isFile())
+		.filter((entry) => path.extname(entry.name) === '.md')
+		.map((entry) => path.join(entry.parentPath, entry.name));
+}

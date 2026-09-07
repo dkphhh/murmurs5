@@ -20,7 +20,7 @@ export function convertDatetimeTextToIsoWithOffset(input: string, offset = '+08:
  * 格式："YYYY-MM-DD HH:mm:ss"（各字段会补零至固定宽度）。
  *
  * @param d - 要格式化的 Date 对象（使用本地时间的年、月、日、时、分、秒）。
- * @returns 格式化后的字符串，例如 "2025-09-03T14:05:09"。
+ * @returns 格式化后的字符串，例如 "2025-09-03 1l4:05:09"。
  *
  * @remarks
  * - 函数基于本地时间的 getFullYear/getMonth/getDate/getHours/getMinutes/getSeconds 生成字符串。
@@ -78,4 +78,19 @@ export function formatDatetimeTofileName(isoString: string): string {
 	const d = new Date(isoString);
 	const pad = (n: number) => String(n).padStart(2, '0');
 	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}-${pad(d.getMinutes())}-${pad(d.getSeconds())}`;
+}
+
+/**
+ * 输出格式：20260915094100（即 YYYYMMDDHHmmss，无分隔符，各字段补零）
+ * @param d 日期时间对象
+ * @returns 形如 20260915094100（即 YYYYMMDDHHmmss，无分隔符，各字段补零）的字符串
+ */
+export function formatDatetimeToCompactText(d: Date): string {
+	const yyyy = d.getFullYear();
+	const MM = String(d.getMonth() + 1).padStart(2, '0');
+	const dd = String(d.getDate()).padStart(2, '0');
+	const hh = String(d.getHours()).padStart(2, '0');
+	const mm = String(d.getMinutes()).padStart(2, '0');
+	const ss = String(d.getSeconds()).padStart(2, '0');
+	return `${yyyy}${MM}${dd}${hh}${mm}${ss}`;
 }

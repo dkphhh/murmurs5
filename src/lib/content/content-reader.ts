@@ -1,10 +1,11 @@
 import { readFile } from 'node:fs/promises';
+import { getAllFiles } from '$lib/utils/function';
 import { readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { Marked, type MarkedExtension } from 'marked';
 import { toError } from '$lib/utils/function';
-import { MURMURS_PATH, PAGE_SIZE, MURMURS_DEV_PATH } from '$env/static/private';
-import { spliltFrontMatterAndContent } from '$lib/content/front-matter';
+import { MURMURS_PATH, PAGE_SIZE, MURMURS_DEV_PATH, PAGE_PATH } from '$env/static/private';
+import { splitFrontMatterAndContent } from '$lib/content/front-matter';
 import wikirefsExtension from 'marked-wikirefs';
 import { dev } from '$app/env';
 
@@ -50,7 +51,7 @@ export async function processPostFile(filePath: string) {
 	if (!fileContent.trim()) {
 		throw new Error(`发现空文件：${filePath}`);
 	}
-	const { frontMatter, content } = spliltFrontMatterAndContent(fileContent);
+	const { frontMatter, content } = splitFrontMatterAndContent(fileContent);
 
 	// 丢弃非公开文章
 	const html = await marked.parse(content);
@@ -73,7 +74,7 @@ class PostsManager {
 	private isInit: boolean = false;
 
 	/**
-	 * 初始化这个单例,读取本地所有的公开文章
+	 * 初始化这个单例，读取本地所有的公开文章
 	 * 对本地所有文章内容进行解析，将解析后的文章数据加入到 allPosts 容器内
 	 * @param category 目录文件名
 	 * @returns 解析后的文章数据，包括 slug、frontMatter 和正文内容字符串（content）
@@ -139,7 +140,7 @@ class PostsManager {
 	 * 根据文章分类，筛选文章
 	 * 文章按时间倒序排序
 	 * @param category 文章分类
-	 * @param pageIndex 页码，从 1 开始,如果没有，返回所有文章
+	 * @param pageIndex 页码，从 1 开始，如果没有，返回所有文章
 	 * @returns 筛选出的文章列表和当前类目下的文章总数
 	 */
 	getPostsByCategory(category: PostCategory, pageIndex?: number) {
@@ -205,4 +206,19 @@ const postsManager = new PostsManager();
 // 初始化单例
 await postsManager.init();
 
-export { postsManager };
+async function getAllPageNames() {
+	const pagePaths = await getAllFiles(PAGE_PATH);
+	const pageNames = pagePaths.map((p) => path.parse(p).name);
+	return pageNames;
+}
+
+const allPageFileNames = await getAllPageNames();
+
+export async function getPageByName(name: string) {
+	if (!allPageFileNames.includes(name)) {
+		return undefined;
+	}
+	return await processPostFile(path.join(PAGE_PATH, `${name}.md`));
+}
+
+export { postsManager, allPageFileNames };

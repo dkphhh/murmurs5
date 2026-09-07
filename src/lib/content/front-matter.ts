@@ -107,7 +107,7 @@ export function frontMatterParser(data: {
  * @param markdownContent - 包含 front matter 的完整 Markdown 字符串。
  * @returns 一个包含 `data` 和 `content` 的对象。`data` 是解析后的 front matter 数据，`content` 是剩余的 Markdown 内容。
  */
-export function spliltFrontMatterAndContent(markdownContent: string): {
+export function splitFrontMatterAndContent(markdownContent: string): {
 	frontMatter: PostFrontMatter;
 	content: string;
 } {
