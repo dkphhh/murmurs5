@@ -10,7 +10,7 @@
 	</button>
 	<button
 		tabindex="0"
-		class="menu dropdown-content z-30 items-start rounded-box bg-base-100 p-2 shadow-xl"
+		class="dropdown-content menu z-30 items-start rounded-box bg-base-100 p-2 shadow-xl"
 	>
 		<a
 			class="navigation-item gap-2"

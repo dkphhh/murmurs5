@@ -88,6 +88,6 @@
 		}}
 	/>
 
-	<Sun class="icon-style h-7 w-7 swap-off lg:h-9 lg:w-9" />
+	<Sun class="icon-style swap-off h-7 w-7 lg:h-9 lg:w-9" />
 	<Moon class="icon-style swap-on" />
 </label>

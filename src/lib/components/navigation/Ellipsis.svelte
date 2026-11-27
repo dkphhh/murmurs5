@@ -14,7 +14,7 @@
 	</button>
 	<button
 		tabindex="0"
-		class="menu dropdown-content z-30 items-start rounded-box bg-base-100 p-2 shadow-xl"
+		class="dropdown-content menu z-30 items-start rounded-box bg-base-100 p-2 shadow-xl"
 	>
 		{#each pages as f (f)}
 			<a href={resolve('/[slug]', { slug: f })} class="navigation-text-button" title={f}
